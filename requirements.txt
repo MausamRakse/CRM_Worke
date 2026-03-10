@@ -1,0 +1,5 @@
+requests
+fpdf
+pandas
+python-dotenv
+pydantic
