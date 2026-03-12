@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (downloadPdfBtn) {
         downloadPdfBtn.addEventListener('click', () => {
-            window.open('http://127.0.0.1:8000/api/download/pdf', '_blank');
+            window.open('/api/download/pdf', '_blank');
         });
     }
 
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             // Call our FastAPI backend
-            const response = await fetch('http://127.0.0.1:8000/api/leads', {
+            const response = await fetch('/api/leads', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

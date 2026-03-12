@@ -1,10 +1,11 @@
 import os
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
+from dotenv import load_dotenv
 
 from apollo_lead_gen import ApolloClient, AIAgent, Exporter
 from apollo_lead_gen.models import Lead, LeadFilter
@@ -21,13 +22,11 @@ app = FastAPI(
 # Enable CORS for frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins, adjust appropriately in production
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_methods=["*"],  # Allows all methods (GET, POST, etc.)
-    allow_headers=["*"],  # Allows all headers
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
-
-from typing import List, Optional
 
 class PromptRequest(BaseModel):
     prompt: Optional[str] = ""
@@ -72,11 +71,9 @@ def get_leads_from_prompt(request: PromptRequest):
         client = ApolloClient(api_key=api_key)
         leads = client.search_leads(filters)
         
-        # Save explicitly to the 'output' directory
-        if getattr(client, "logger", None):
-            client.logger.info("Exporting records to files...")
-        else:
-            print("Exporting records to files...")
+        # Ensure output directory exists for exporter
+        if not os.path.exists("output"):
+            os.makedirs("output")
 
         exporter = Exporter(output_dir="output")
         exporter.export_json(leads, "apollo_leads")
@@ -93,3 +90,14 @@ def download_pdf():
     if os.path.exists(file_path):
         return FileResponse(file_path, media_type="application/pdf", filename="apollo_leads.pdf")
     raise HTTPException(status_code=404, detail="PDF file not found. Generate leads first.")
+
+# Serve frontend files
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
+@app.get("/", response_class=HTMLResponse)
+async def serve_frontend():
+    index_path = os.path.join("frontend", "index.html")
+    if os.path.exists(index_path):
+        with open(index_path, "r") as f:
+            return f.read()
+    return "Frontend index.html not found."
