@@ -54,22 +54,17 @@ def get_leads_from_prompt(request: PromptRequest):
         else:
             filters = LeadFilter()
         
-        # Merge explicit filters from frontend if provided
-        if request.industry_targets:
-            filters.industry_targets.extend(request.industry_targets)
-            filters.industry_targets = list(set(filters.industry_targets))
-        if request.locations:
-            filters.locations.extend(request.locations)
-            filters.locations = list(set(filters.locations))
-        if request.job_titles:
-            filters.job_titles.extend(request.job_titles)
-            filters.job_titles = list(set(filters.job_titles))
-        if request.company_sizes:
-            filters.company_sizes.extend(request.company_sizes)
-            filters.company_sizes = list(set(filters.company_sizes))
-        if request.keywords:
-            filters.keywords.extend(request.keywords)
-            filters.keywords = list(set(filters.keywords))
+        # Merge explicit filters from frontend if provided (Override AI guesses if user provided explicit values)
+        if request.industry_targets and len(request.industry_targets) > 0:
+            filters.industry_targets = request.industry_targets
+        if request.locations and len(request.locations) > 0:
+            filters.locations = request.locations
+        if request.job_titles and len(request.job_titles) > 0:
+            filters.job_titles = request.job_titles
+        if request.company_sizes and len(request.company_sizes) > 0:
+            filters.company_sizes = request.company_sizes
+        if request.keywords and len(request.keywords) > 0:
+            filters.keywords = request.keywords
         if request.limit and request.limit != 10:
             filters.limit = request.limit
 

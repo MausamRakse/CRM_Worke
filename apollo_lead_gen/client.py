@@ -60,11 +60,16 @@ class ApolloClient:
             if target_filters.locations:
                 payload["organization_locations"] = target_filters.locations
             if target_filters.industry_targets:
-                payload["organization_industries"] = target_filters.industry_targets
+                # Using organization_keyword_tags for industries is often more robust in Apollo API
+                payload["organization_keyword_tags"] = target_filters.industry_targets
             if target_filters.company_sizes:
                 payload["organization_num_employees_ranges"] = target_filters.company_sizes
             if target_filters.keywords:
-                payload["organization_keywords"] = target_filters.keywords
+                # Merge keywords into keyword_tags if they exist, or set them
+                if "organization_keyword_tags" in payload:
+                    payload["organization_keyword_tags"].extend(target_filters.keywords)
+                else:
+                    payload["organization_keyword_tags"] = target_filters.keywords
 
             logger.info(f"Fetching page {page} from Apollo API (Contacts Endpoint)...")
             data = self._make_request_with_retry("contacts/search", payload)
