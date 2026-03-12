@@ -3,3 +3,5 @@ fpdf
 pandas
 python-dotenv
 pydantic
+fastapi
+uvicorn

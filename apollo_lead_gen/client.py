@@ -55,34 +55,42 @@ class ApolloClient:
                 "per_page": min(100, leads_needed - len(leads))
             }
 
+            if target_filters.job_titles:
+                payload["person_titles"] = target_filters.job_titles
             if target_filters.locations:
                 payload["organization_locations"] = target_filters.locations
             if target_filters.industry_targets:
-                payload["q_organization_keyword_tags"] = target_filters.industry_targets
+                payload["organization_industries"] = target_filters.industry_targets
+            if target_filters.company_sizes:
+                payload["organization_num_employees_ranges"] = target_filters.company_sizes
+            if target_filters.keywords:
+                payload["organization_keywords"] = target_filters.keywords
 
-            logger.info(f"Fetching page {page} from Apollo API (Organizations Endpoint)...")
-            data = self._make_request_with_retry("organizations/search", payload)
+            logger.info(f"Fetching page {page} from Apollo API (Contacts Endpoint)...")
+            data = self._make_request_with_retry("contacts/search", payload)
 
-            organizations = data.get("organizations", [])
-            if not organizations:
-                logger.info("No more organizations found. Stopping extraction.")
+            contacts = data.get("contacts", [])
+            if not contacts:
+                logger.info("No more contacts found. Stopping extraction.")
                 break
 
-            for company in organizations:
+            for person in contacts:
                 if len(leads) >= leads_needed:
                     break
+                
+                org = person.get("organization", {}) or {}
 
                 lead = Lead(
-                    company_name=company.get("name", "Unknown"),
-                    industry=company.get("industry", "Unknown"),
-                    website=company.get("website_url", "Unknown"),
-                    company_size=f"{company.get('estimated_num_employees', 'Unknown')}",
-                    location=company.get("city", "Unknown") + ", " + company.get("country", "Unknown"),
-                    contact_name="N/A (Free Plan limit)",
-                    job_title="N/A (Free Plan limit)",
-                    email="N/A (Free Plan limit)",
-                    phone=company.get("phone", "Not provided"),
-                    linkedin=company.get("linkedin_url", "Not provided")
+                    company_name=org.get("name") or person.get("organization_name") or "Unknown",
+                    industry=org.get("industry") or "Unknown",
+                    website=org.get("website_url") or "Unknown",
+                    company_size=f"{org.get('estimated_num_employees', 'Unknown')}",
+                    location=f"{person.get('city') or org.get('city') or 'Unknown'}, {person.get('country') or org.get('country') or 'Unknown'}",
+                    contact_name=f"{person.get('first_name', '')} {person.get('last_name', '')}".strip() or "Unknown",
+                    job_title=person.get("title", "Unknown"),
+                    email=person.get("email", "Not provided"),
+                    phone=person.get("phone_number", org.get("phone", "Not provided")),
+                    linkedin=person.get("linkedin_url", "Not provided")
                 )
                 leads.append(lead)
             

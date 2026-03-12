@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apollo AI Lead Generator</title>
+    <meta name="description" content="Generate leads from Apollo using natural language AI prompts.">
+    <!-- Modern Typography: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <main class="container">
+        <header>
+            <h1 class="logo-text">Apollo<span>AI</span></h1>
+            <p class="subtitle">Intelligent Lead Extraction Engine</p>
+        </header>
+
+        <section class="search-section glass-panel">
+            <div class="input-group">
+                <textarea id="prompt-input" rows="3" placeholder="I want 10 leads from Software companies in USA. Target CEOs, Founders..."></textarea>
+            </div>
+            
+            <div class="filters-container">
+                <div class="filter-header">
+                    <h3>Apollo Filters</h3>
+                    <span class="filter-subtitle">(Optional) Explicit filters will override AI extracted ones</span>
+                </div>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="filter-industry">Industry</label>
+                        <input type="text" id="filter-industry" placeholder="e.g. Software, Finance">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-location">Location</label>
+                        <input type="text" id="filter-location" placeholder="e.g. USA, UK">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-job-title">Job Title</label>
+                        <input type="text" id="filter-job-title" placeholder="e.g. CEO, Founder">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-company-size">Company Size</label>
+                        <input type="text" id="filter-company-size" placeholder="e.g. 1-10, 50-200">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-keywords">Keywords</label>
+                        <input type="text" id="filter-keywords" placeholder="e.g. AI, eCommerce">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-limit">Limit (Total Leads)</label>
+                        <input type="number" id="filter-limit" placeholder="10" min="1" max="100">
+                    </div>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="primary-btn">
+                <span class="btn-text">Generate Leads</span>
+                <div class="spinner hidden" id="loading-spinner"></div>
+            </button>
+            <div id="status-message" class="status-message hidden"></div>
+        </section>
+
+        <section class="results-section hidden" id="results-section">
+            <div class="results-header">
+                <h2>Extracted Leads <span id="lead-count" class="badge">0</span></h2>
+                <div class="actions" style="display: flex; gap: 1rem; align-items: center;">
+                    <button id="download-pdf-btn" class="secondary-btn" style="padding: 0.4rem 1rem; border-radius: 12px; background: rgba(99, 102, 241, 0.2); color: #a78bfa; border: 1px solid rgba(99, 102, 241, 0.3); cursor: pointer; font-family: inherit; font-size: 0.9rem; transition: all 0.2s;">Download PDF</button>
+                    <p class="saved-note">Files automatically saved to local /output folder</p>
+                </div>
+            </div>
+            <div class="leads-grid" id="leads-grid">
+                <!-- Lead cards will be injected dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

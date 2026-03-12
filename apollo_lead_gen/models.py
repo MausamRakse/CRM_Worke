@@ -6,6 +6,7 @@ class LeadFilter(BaseModel):
     locations: List[str] = Field(default_factory=list, description="Target Locations. E.g. USA, Canada, California")
     company_sizes: List[str] = Field(default_factory=list, description="Range like '10-200' or explicit categories")
     job_titles: List[str] = Field(default_factory=list, description="Target job titles")
+    keywords: List[str] = Field(default_factory=list, description="Target keywords")
     limit: int = Field(default=10, description="Total number of leads to extract")
 
 class ContactInfo(BaseModel):

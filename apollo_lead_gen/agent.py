@@ -34,6 +34,7 @@ class AIAgent:
         if 'finance' in query_lower: industries.append('Finance')
         if 'banking' in query_lower: industries.append('Banking')
         if 'saas' in query_lower: industries.append('SaaS')
+        if 'fintech' in query_lower: industries.append('FinTech')
             
         # 3. Extract Locations
         locations = []
@@ -44,7 +45,7 @@ class AIAgent:
         # 4. Extract Job Titles
         job_titles = []
         if 'ceo' in query_lower or 'ceos' in query_lower: job_titles.append('CEO')
-        if 'founder' in query_lower or 'founders' in query_lower: job_titles.append('Founder')
+        if 'founder' in query_lower or 'founders' in query_lower or 'cofounder' in query_lower or 'co-founder' in query_lower: job_titles.append('Founder')
         if 'sales manager' in query_lower or 'sales managers' in query_lower: job_titles.append('Sales Manager')
         if 'cto' in query_lower: job_titles.append('CTO')
 
