@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apollo AI Lead Generator</title>
-    <meta name="description" content="Generate leads from Apollo using natural language AI prompts.">
-    <!-- Modern Typography: Outfit -->
+    <meta name="description" content="Generate leads from Apollo using industry filters and AI prompts.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +15,7 @@
         <div class="glow-orb orb-1"></div>
         <div class="glow-orb orb-2"></div>
     </div>
-    
+
     <main class="container">
         <header>
             <h1 class="logo-text">Apollo<span>AI</span></h1>
@@ -25,60 +24,137 @@
 
         <section class="search-section glass-panel">
             <div class="input-group">
-                <textarea id="prompt-input" rows="3" placeholder="I want 10 leads from Software companies in USA. Target CEOs, Founders..."></textarea>
-            </div>
-            
-            <div class="filters-container">
-                <div class="filter-header">
-                    <h3>Apollo Filters</h3>
-                    <span class="filter-subtitle">(Optional) Explicit filters will override AI extracted ones</span>
-                </div>
-                <div class="filter-grid">
-                    <div class="filter-group">
-                        <label for="filter-industry">Industry</label>
-                        <input type="text" id="filter-industry" placeholder="e.g. Software, Finance">
-                    </div>
-                    <div class="filter-group">
-                        <label for="filter-location">Location</label>
-                        <input type="text" id="filter-location" placeholder="e.g. USA, UK">
-                    </div>
-                    <div class="filter-group">
-                        <label for="filter-job-title">Job Title</label>
-                        <input type="text" id="filter-job-title" placeholder="e.g. CEO, Founder">
-                    </div>
-                    <div class="filter-group">
-                        <label for="filter-company-size">Company Size</label>
-                        <input type="text" id="filter-company-size" placeholder="e.g. 1-10, 50-200">
-                    </div>
-                    <div class="filter-group">
-                        <label for="filter-keywords">Keywords</label>
-                        <input type="text" id="filter-keywords" placeholder="e.g. AI, eCommerce">
-                    </div>
-                    <div class="filter-group">
-                        <label for="filter-limit">Limit (Total Leads)</label>
-                        <input type="number" id="filter-limit" placeholder="10" min="1" max="100">
-                    </div>
-                </div>
+                <textarea id="prompt-input" rows="2"
+                    placeholder="Optional: e.g. Find 10 healthcare CEOs in USA..."></textarea>
             </div>
 
+            <div class="filters-container">
+                <div class="filter-header">
+                    <h3>🎯 Apollo Filters</h3>
+                    <span class="filter-subtitle">Select values — auto-mapped to Apollo's database taxonomy</span>
+                </div>
+
+                <div class="filter-grid">
+
+                    <!-- INDUSTRY DROPDOWN -->
+                    <div class="filter-group full-width">
+                        <label for="filter-industry">Industry</label>
+                        <div class="select-wrapper">
+                            <select id="filter-industry" class="styled-select">
+                                <option value="">— Select Industry —</option>
+                                <option value="Information Technology">💻 Information Technology</option>
+                                <option value="Artificial Intelligence">🤖 Artificial Intelligence</option>
+                                <option value="FinTech">💳 FinTech</option>
+                                <option value="Healthcare">🏥 Healthcare</option>
+                                <option value="Education">🎓 Education / EdTech</option>
+                                <option value="Manufacturing">🏭 Manufacturing</option>
+                                <option value="E-commerce">🛒 E-commerce</option>
+                                <option value="Marketing & Advertising">📣 Marketing &amp; Advertising</option>
+                                <option value="Real Estate">🏠 Real Estate</option>
+                                <option value="Telecommunications">📡 Telecommunications</option>
+                                <option value="Logistics & Supply Chain">🚚 Logistics &amp; Supply Chain</option>
+                                <option value="Automotive">🚗 Automotive</option>
+                                <option value="Energy & Utilities">⚡ Energy &amp; Utilities</option>
+                                <option value="Media & Entertainment">🎬 Media &amp; Entertainment</option>
+                                <option value="Agriculture">🌾 Agriculture</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- LOCATION DROPDOWN -->
+                    <div class="filter-group">
+                        <label for="filter-location">Location</label>
+                        <div class="select-wrapper">
+                            <select id="filter-location" class="styled-select">
+                                <option value="">— Any Location —</option>
+                                <option value="United States">🇺🇸 United States</option>
+                                <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                                <option value="Canada">🇨🇦 Canada</option>
+                                <option value="India">🇮🇳 India</option>
+                                <option value="Germany">🇩🇪 Germany</option>
+                                <option value="Australia">🇦🇺 Australia</option>
+                                <option value="Singapore">🇸🇬 Singapore</option>
+                                <option value="United Arab Emirates">🇦🇪 UAE</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- JOB TITLE DROPDOWN -->
+                    <div class="filter-group">
+                        <label for="filter-job-title">Job Title</label>
+                        <div class="select-wrapper">
+                            <select id="filter-job-title" class="styled-select">
+                                <option value="">— Any Title —</option>
+                                <option value="CEO">👔 CEO</option>
+                                <option value="Founder">🚀 Founder</option>
+                                <option value="Co-Founder">🚀 Co-Founder</option>
+                                <option value="CTO">💻 CTO</option>
+                                <option value="COO">⚙️ COO</option>
+                                <option value="CFO">💰 CFO</option>
+                                <option value="VP">📊 VP</option>
+                                <option value="Director">🏢 Director</option>
+                                <option value="Manager">📋 Manager</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- COMPANY SIZE DROPDOWN -->
+                    <div class="filter-group">
+                        <label for="filter-company-size">Company Size</label>
+                        <div class="select-wrapper">
+                            <select id="filter-company-size" class="styled-select">
+                                <option value="">— Any Size —</option>
+                                <option value="1-10">🏠 1–10 employees</option>
+                                <option value="1-50">🏢 1–50 employees</option>
+                                <option value="1-200">🏢 1–200 employees</option>
+                                <option value="11-50">🏢 11–50 employees</option>
+                                <option value="51-200">🏗️ 51–200 employees</option>
+                                <option value="201-500">🏛️ 201–500 employees</option>
+                                <option value="501-1000">🏙️ 501–1,000 employees</option>
+                                <option value="1001-5000">🌆 1,001–5,000 employees</option>
+                                <option value="5001-10000">🌇 5,001–10,000 employees</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <!-- KEYWORDS -->
+                    <div class="filter-group">
+                        <label for="filter-keywords">Keywords</label>
+                        <input type="text" id="filter-keywords" class="styled-input"
+                               placeholder="e.g. AI startup, SaaS, B2B">
+                    </div>
+
+                    <!-- LIMIT -->
+                    <div class="filter-group">
+                        <label for="filter-limit">Total Leads</label>
+                        <input type="number" id="filter-limit" class="styled-input"
+                               value="10" min="1" max="100">
+                    </div>
+
+                </div><!-- /.filter-grid -->
+            </div><!-- /.filters-container -->
+
             <button id="generate-btn" class="primary-btn">
-                <span class="btn-text">Generate Leads</span>
+                <span class="btn-text">⚡ Generate Leads</span>
                 <div class="spinner hidden" id="loading-spinner"></div>
             </button>
+
             <div id="status-message" class="status-message hidden"></div>
         </section>
 
         <section class="results-section hidden" id="results-section">
             <div class="results-header">
                 <h2>Extracted Leads <span id="lead-count" class="badge">0</span></h2>
-                <div class="actions" style="display: flex; gap: 1rem; align-items: center;">
-                    <button id="download-pdf-btn" class="secondary-btn" style="padding: 0.4rem 1rem; border-radius: 12px; background: rgba(99, 102, 241, 0.2); color: #a78bfa; border: 1px solid rgba(99, 102, 241, 0.3); cursor: pointer; font-family: inherit; font-size: 0.9rem; transition: all 0.2s;">Download PDF</button>
-                    <p class="saved-note">Files automatically saved to local /output folder</p>
+                <div class="actions">
+                    <button id="download-pdf-btn" class="dl-btn">📄 Download PDF</button>
+                    <span class="saved-note">✅ Auto-saved to /output</span>
                 </div>
             </div>
-            <div class="leads-grid" id="leads-grid">
-                <!-- Lead cards will be injected dynamically -->
-            </div>
+            <div class="leads-grid" id="leads-grid"></div>
         </section>
     </main>
 

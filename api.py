@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 
 from apollo_lead_gen import ApolloClient, AIAgent, Exporter
 from apollo_lead_gen.models import Lead, LeadFilter
+from apollo_lead_gen.client import INDUSTRY_TAXONOMY
 
 load_dotenv()
 api_key = os.getenv("APOLLO_API_KEY")
@@ -46,26 +47,29 @@ def get_leads_from_prompt(request: PromptRequest):
         raise HTTPException(status_code=500, detail="APOLLO_API_KEY is not set in the environment.")
     
     try:
-        # First, parse the natural language query into filters using the AI Agent
         agent = AIAgent()
-        if request.prompt:
+        # If structured filters are provided, use them directly (highest priority)
+        has_structured_filters = (
+            (request.industry_targets and len(request.industry_targets) > 0)
+            or (request.locations and len(request.locations) > 0)
+            or (request.job_titles and len(request.job_titles) > 0)
+        )
+        if has_structured_filters:
+            filters = agent.parse_from_dict({
+                "industries": request.industry_targets or [],
+                "locations": request.locations or [],
+                "job_titles": request.job_titles or [],
+                "company_sizes": request.company_sizes or [],
+                "keywords": request.keywords or [],
+                "limit": request.limit or 10,
+            })
+        elif request.prompt:
+            # Fall back to NLP parsing if only a text prompt is provided
             filters = agent.parse_user_query(request.prompt)
+            if request.limit and request.limit != 10:
+                filters.limit = request.limit
         else:
-            filters = LeadFilter()
-        
-        # Merge explicit filters from frontend if provided (Override AI guesses if user provided explicit values)
-        if request.industry_targets and len(request.industry_targets) > 0:
-            filters.industry_targets = request.industry_targets
-        if request.locations and len(request.locations) > 0:
-            filters.locations = request.locations
-        if request.job_titles and len(request.job_titles) > 0:
-            filters.job_titles = request.job_titles
-        if request.company_sizes and len(request.company_sizes) > 0:
-            filters.company_sizes = request.company_sizes
-        if request.keywords and len(request.keywords) > 0:
-            filters.keywords = request.keywords
-        if request.limit and request.limit != 10:
-            filters.limit = request.limit
+            filters = LeadFilter(limit=request.limit or 10)
 
         # Then, use the Apollo Client with the parsed filters to search for leads
         client = ApolloClient(api_key=api_key)
@@ -83,6 +87,14 @@ def get_leads_from_prompt(request: PromptRequest):
         return LeadResponse(leads=leads)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/industries")
+def get_supported_industries():
+    """Returns the list of supported industry labels and their Apollo taxonomy mappings."""
+    return {
+        "industries": list(INDUSTRY_TAXONOMY.keys()),
+        "taxonomy": INDUSTRY_TAXONOMY,
+    }
 
 @app.get("/api/download/pdf")
 def download_pdf():
